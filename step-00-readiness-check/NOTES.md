@@ -25,6 +25,6 @@
 
 _(Write these three lines yourself, in your own words.)_
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- - What I learned: environment variables only live in one terminal window, and I should rotate a leaked key first.
+- What was hard and how I got past it: finding default_branch in the long JSON; I used Select-String.
+- What I will learn next on my own: read book section 14.8 on async and await.
