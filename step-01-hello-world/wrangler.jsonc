@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The Worker's name. Your URL becomes learn-mcp-step-01.<your-subdomain>.workers.dev
+  "name": "learn-mcp-step-01",
+  // The file Cloudflare runs.
+  "main": "src/index.ts",
+  // Today's date in UTC. It locks which Cloudflare runtime features we get.
+  "compatibility_date": "2026-12-10"
+}
