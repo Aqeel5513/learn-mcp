@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// The Worker's name. Your URL becomes learn-mcp-step-03.<your-subdomain>.workers.dev
+	"name": "learn-mcp-step-03",
+	// The file Cloudflare runs.
+	"main": "src/index.ts",
+	// Today's date in UTC. It locks which Cloudflare runtime features we get.
+	"compatibility_date": "2026-12-17",
+	// Workers KV: the shared notebook every copy of the Worker can read.
+	// The code reaches it as env.NOTES. Locally (npm run dev, npm test) Wrangler
+	// uses a pretend KV on your PC; online it uses the namespace with this id.
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "3e8ca39006794cf896e9506e1dd8178b"
+		}
+	]
+}
