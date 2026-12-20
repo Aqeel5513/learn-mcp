@@ -1,0 +1,8 @@
+# .dev.vars.example: copy this file to .dev.vars (git ignores .dev.vars) and fill it in.
+# Wrangler reads .dev.vars for `npm run dev`. Never commit the real file.
+
+# Where the Worker runs on your PC. Use 127.0.0.1, not localhost, on Windows.
+BETTER_AUTH_URL=http://127.0.0.1:8787
+
+# A long random secret. Make one with:  npx auth secret
+BETTER_AUTH_SECRET=replace-me-with-a-long-random-string

@@ -1,0 +1,44 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// The Worker's name. Your URL becomes learn-mcp-step-04.<your-subdomain>.workers.dev
+	"name": "learn-mcp-step-04",
+	// The file Cloudflare runs.
+	"main": "src/index.ts",
+	// Today's date in UTC. It locks which Cloudflare runtime features we get.
+	"compatibility_date": "2026-12-20",
+	// nodejs_compat lets Better Auth use the few Node.js features it needs
+	// (such as AsyncLocalStorage) inside the Worker.
+	"compatibility_flags": ["nodejs_compat"],
+	// Some packages import "zod", others "zod/v4". Bundled separately, they become two
+	// copies of Zod that don't recognise each other's objects, and the Worker stops at
+	// startup with "ZodLazy is not a constructor". This alias makes both one copy.
+	"alias": {
+		"zod/v4": "zod"
+	},
+	// Plain settings the code reads as env.NAME. Not secret: they're in git.
+	// BETTER_AUTH_URL is where this Worker lives online. On your PC, .dev.vars
+	// overrides it with http://127.0.0.1:8787 (see .dev.vars.example).
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-04.aqeel-mcp.workers.dev"
+	},
+	// Workers KV: the shared notebook every copy of the Worker can read.
+	// The code reaches it as env.NOTES. Locally (npm run dev, npm test) Wrangler
+	// uses a pretend KV on your PC; online it uses the namespace with this id.
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			// learn-mcp-step-04-notes (Step 04's own namespace, not Step 03's)
+			"id": "cbd51166df1540ccb735025fc4e47892"
+		}
+	],
+	// Cloudflare D1: the SQL database where Better Auth keeps users, sessions,
+	// companies and registered apps. The code reaches it as env.AUTH_DB.
+	// Locally (npm run dev, npm test) Wrangler uses a pretend copy on your PC.
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "9113d1d9-d179-40f0-9cd2-3143e751fc1c"
+		}
+	]
+}
