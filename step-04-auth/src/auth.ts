@@ -26,7 +26,7 @@ export const LOGIN_PATH = "/login";
 export const CONSENT_PATH = "/consent";
 
 // True while the Worker runs on your PC (npm run dev), never once deployed.
-const isLocalDev = (baseURL: string) => /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/?$/.test(baseURL);
+export const isLocalDev = (baseURL: string) => /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/?$/.test(baseURL);
 
 // The address of the MCP endpoint. Tokens are made for this exact address (their "audience").
 export const mcpResourceUrl = (baseURL: string) => `${baseURL.replace(/\/$/, "")}/mcp`;

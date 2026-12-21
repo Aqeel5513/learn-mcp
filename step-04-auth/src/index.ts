@@ -552,6 +552,10 @@ export default {
     if (pathname === CONSENT_PATH && request.method === "GET") return consentPage();
 
     // 3. /mcp: only with a valid token.
+    //    A browser's CORS "preflight" (an OPTIONS request asking "may I call you from this
+    //    page?") never carries a token, so it skips the guard. The MCP handler answers it,
+    //    and it only says yes to pages on allowed origins (localhost or this workers.dev).
+    if (pathname === "/mcp" && request.method === "OPTIONS") return mcpHandler(request, env, ctx);
     if (pathname === "/mcp") return protectedMcp(request);
 
     return new Response("Not found", { status: 404 });

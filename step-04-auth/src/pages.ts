@@ -103,6 +103,8 @@ export function consentPage(): Response {
     "Allow access?",
     `<h1>Allow access?</h1>
      <p><b id="client">An app</b> wants to use your Stockroom notes as you.</p>
+     <p class="muted">After you answer, you'll be sent to: <b id="destination"></b><br>
+       Only allow if you were connecting this server from that app just now.</p>
      <p class="muted">It asks for: <span id="scopes"></span></p>
      <form id="consent">
        <button name="accept" value="yes">Allow</button>
@@ -112,6 +114,10 @@ export function consentPage(): Response {
     `
     const params = new URLSearchParams(location.search);
     document.getElementById("scopes").textContent = (params.get("scope") || "").split(" ").join(", ");
+    // Show where the answer goes. Anyone can register an app with any name, so the
+    // destination (for example claude.ai or chatgpt.com) is the part a person can trust.
+    try { document.getElementById("destination").textContent = new URL(params.get("redirect_uri")).host; }
+    catch { document.getElementById("destination").textContent = "(unknown)"; }
     // Show the app's name (textContent, never innerHTML: the name comes from the app).
     fetch("/api/auth/oauth2/public-client?client_id=" + encodeURIComponent(params.get("client_id") || ""))
       .then((r) => (r.ok ? r.json() : null))

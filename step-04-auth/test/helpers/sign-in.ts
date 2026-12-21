@@ -41,7 +41,13 @@ async function postJson(path: string, body: unknown, cookie?: string) {
 
 export type TestUser = { token: string; userId: string; orgId: string };
 
-export async function signUpAndGetToken(email: string, name = email.split("@")[0]): Promise<TestUser> {
+// `forOurServer: false` leaves out the `resource` parameter, so the token is NOT made for
+// our /mcp (no audience). The security tests use that to check /mcp refuses such tokens.
+export async function signUpAndGetToken(
+  email: string,
+  name = email.split("@")[0],
+  { forOurServer = true }: { forOurServer?: boolean } = {},
+): Promise<TestUser> {
   // 1. Register a test app.
   const reg = await postJson("/api/auth/oauth2/register", {
     client_name: "Test app",
@@ -65,7 +71,7 @@ export async function signUpAndGetToken(email: string, name = email.split("@")[0
     state: "test",
     code_challenge: challenge,
     code_challenge_method: "S256",
-    resource: `${base()}/mcp`,
+    ...(forOurServer ? { resource: `${base()}/mcp` } : {}),
   });
   const toLogin = await call(`/api/auth/oauth2/authorize?${authorize}`);
   const loginUrl = toLogin.headers.get("location")!;
@@ -100,11 +106,13 @@ export async function signUpAndGetToken(email: string, name = email.split("@")[0
       client_id: clientId,
       code_verifier: verifier,
       redirect_uri: REDIRECT_URI,
-      resource: `${base()}/mcp`,
+      ...(forOurServer ? { resource: `${base()}/mcp` } : {}),
     }),
   });
   const tokenJson = (await tokenRes.json()) as Record<string, any>;
   expect(tokenRes.status, JSON.stringify(tokenJson)).toBe(200);
+
+  if (!forOurServer) return { token: tokenJson.access_token, userId: "", orgId: "" };
 
   // Read the token's claims (the middle part of the JWT) to learn the user and company ids.
   const claims = JSON.parse(atob(tokenJson.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
