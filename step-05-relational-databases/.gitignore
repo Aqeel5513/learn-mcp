@@ -1,0 +1,4 @@
+# Neon connection strings, kept only on this computer
+.neon-*.env
+# Uncropped screenshots, kept only on this computer
+screenshots-original/
